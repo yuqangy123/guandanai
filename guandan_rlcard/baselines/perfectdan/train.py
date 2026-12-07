@@ -1062,6 +1062,7 @@ def main():
     """主函数，负责解析参数和启动训练系统"""
     args = parse_args()
     config = vars(args)
+    
     set_seed(args.seed)
     print(f'开始训练，学习设备: {args.training_device}, Actor 进程数: {args.num_actors}')
 
@@ -1088,5 +1089,8 @@ if __name__ == "__main__":
     # Windows多进程特殊处理
     if os.name == 'nt':  # Windows系统
         mp.freeze_support()
+    else:
+        # 主进程会初始化 CUDA；子进程必须使用 spawn，不能继承父进程的 CUDA 状态。
+            mp.set_start_method('spawn', force=True)
     
     main()

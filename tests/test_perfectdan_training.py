@@ -109,7 +109,7 @@ def test_training_system_bootstraps_shared_models_and_config(
         monkeypatch, tmp_path, tiny_networks):
     monkeypatch.chdir(tmp_path)
     system = train.SimpleTrainingSystem({
-        'training_device': 'cpu', 'num_actor_devices': 0,
+        'training_device': 'cpu', 'actor_device': 'cpu',
         'num_actors': 1, 'batch_size': 2, 'seed': 13,
     })
 
@@ -124,6 +124,15 @@ def test_training_system_bootstraps_shared_models_and_config(
         f'{kind}_player{seat}' for kind in ('policy', 'value') for seat in range(4)
     }
     assert system.learner_device_str == 'cpu'
+
+
+def test_actors_can_share_the_learner_gpu(monkeypatch, tmp_path, tiny_networks):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(train.torch.cuda, 'is_available', lambda: True)
+    system = train.SimpleTrainingSystem({'training_device': '0', 'actor_device': '0'})
+
+    assert system.learner_device_str == 'cuda:0'
+    assert system.actor_gpu_ids == [0]
 
 
 def test_agent_checkpoint_round_trip_restores_weights_and_optimizers(

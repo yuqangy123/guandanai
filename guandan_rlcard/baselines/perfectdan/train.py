@@ -690,26 +690,11 @@ class SimpleTrainingSystem:
             self.learner_device_str = 'cpu'
         self.logger.info(f"Learner 将使用设备: {self.learner_device_str}")
 
-        # 2. 解析 Actor 设备
-        num_actor_devices = self.config.get('num_actor_devices', 0)
-        if num_actor_devices > 0 and torch.cuda.is_available():
-            all_gpu_devices_str = self.config.get('gpu_devices', '0').split(',')
-            all_gpu_ids = [int(gid.strip()) for gid in all_gpu_devices_str]
-            
-            learner_gpu_id = -1
-            if 'cuda' in self.learner_device_str:
-                learner_gpu_id = int(self.learner_device_str.split(':')[-1])
-            
-            available_for_actors = [gid for gid in all_gpu_ids if gid != learner_gpu_id]
-            
-            if len(available_for_actors) < num_actor_devices:
-                raise ValueError(
-                    f"请求了 {num_actor_devices} 个 Actor GPU，但排除了 Learner GPU ({learner_gpu_id}) 后只剩下 "
-                    f"{len(available_for_actors)} 个可用: {available_for_actors}。"
-                )
-            
-            self.actor_gpu_ids = available_for_actors[:num_actor_devices]
-            self.logger.info(f"Actors 将使用 {len(self.actor_gpu_ids)} 个 GPU: {self.actor_gpu_ids}")
+        # 2. 解析 Actor 设备；允许与 Learner 共用同一张 GPU。
+        actor_device_arg = str(self.config.get('actor_device', 'cpu')).lower()
+        if actor_device_arg != 'cpu' and torch.cuda.is_available():
+            self.actor_gpu_ids = [int(actor_device_arg)]
+            self.logger.info(f"Actors 将使用 GPU: {self.actor_gpu_ids}")
         else:
             self.logger.info("Actors 将使用 CPU。")
 

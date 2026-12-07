@@ -25,7 +25,7 @@ def parse_args(argv=None):
     # 系统与设备配置
     parser.add_argument('--training-device', type=str, default='0',
                         help='用于训练(Learner)的设备ID (例如: "0" 或 "cpu")')
-    parser.add_argument('--num-actors', type=int, default=20,
+    parser.add_argument('--num-actors', type=int, default=25,
                         help='启动的Actor(worker)进程总数，将被均匀分配到Actor设备上')
     parser.add_argument('--actor-device', type=str, default='0',
                             help='用于自博弈(Actor)的设备ID (例如: "0" 或 "cpu")')

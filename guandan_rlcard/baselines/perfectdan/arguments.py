@@ -27,7 +27,7 @@ def parse_args(argv=None):
                         help='可用于训练的所有GPU设备ID，逗号分隔 (例如: "0,1,2,3")')
     parser.add_argument('--num-actor-devices', type=int, default=0,
                         help='用于运行Actor的GPU数量。如果为0或无可用GPU，则Actor使用CPU')
-    parser.add_argument('--training-device', type=str, default='cpu',
+    parser.add_argument('--training-device', type=str, default='0',
                         help='用于训练(Learner)的设备ID (例如: "0" 或 "cpu")')
     parser.add_argument('--num-actors', type=int, default=20,
                         help='启动的Actor(worker)进程总数，将被均匀分配到Actor设备上')

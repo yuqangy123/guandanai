@@ -1,0 +1,165 @@
+.hand-cards-container {
+  background: transparent;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.hand-cards-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 8px;
+  padding: 0;
+  border-bottom: none;
+}
+
+.hand-cards-header h3 {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.card-count {
+  background: linear-gradient(45deg, #667eea, #764ba2);
+  color: white;
+  padding: 3px 10px;
+  border-radius: 15px;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+.selected-count {
+  background: linear-gradient(45deg, #56ab2f, #a8e6cf);
+  color: white;
+  padding: 3px 10px;
+  border-radius: 15px;
+  font-size: 12px;
+  font-weight: 600;
+  animation: pulse-selected 2s infinite;
+  box-shadow: 0 2px 8px rgba(86, 171, 47, 0.3);
+}
+
+@keyframes pulse-selected {
+  0% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.02); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* Overlapping fan of cards. Each card's horizontal position is set inline
+   (left: index * step) from HandCards.js, so there are NO margin hacks
+   here that would fight that positioning. */
+.hand-cards {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding: 4px 0;
+  position: relative;
+  height: 96px;
+  margin: 0 auto;
+  /* let press-drag select cards instead of scrolling/selecting text */
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.hand-cards.empty {
+  justify-content: center;
+  align-items: center;
+  color: rgba(255, 255, 255, 0.6);
+  font-style: italic;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  border: 2px dashed rgba(255, 255, 255, 0.2);
+  min-height: 96px;
+  height: 96px;
+  width: 220px;
+}
+
+.hand-card {
+  position: absolute;
+  top: 0;
+  touch-action: none;
+  transition: top 0.12s ease-out, transform 0.12s ease-out;
+}
+
+.hand-card.interactive {
+  cursor: pointer;
+}
+
+.hand-card.interactive:not(.selected):hover {
+  transform: translateY(-12px);
+}
+
+.hand-card.selected {
+  transform: scale(1.05);
+}
+
+.hand-cards-tip {
+  margin-top: 2px;
+  width: 100%;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 12px;
+}
+
+.hand-cards-tip p {
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .hand-cards {
+    height: 92px;
+  }
+}
+
+@media (max-width: 1024px) and (orientation: landscape) {
+  .hand-cards-container {
+    justify-content: flex-start;
+  }
+
+  .hand-cards {
+    height: clamp(96px, 27dvh, 118px);
+    padding: 0;
+    transform: none;
+  }
+
+  .hand-card {
+    top: 2px;
+  }
+
+  .hand-card.selected {
+    transform: translateY(-14px) scale(1.04);
+  }
+
+  .hand-card.interactive:not(.selected):hover {
+    transform: translateY(-10px);
+  }
+
+  .hand-cards-tip {
+    margin-top: 0;
+    font-size: 10px;
+    line-height: 1.2;
+    opacity: 0.72;
+    transform: translateY(-2px);
+  }
+}
+
+@media (max-width: 720px) and (orientation: landscape) {
+  .hand-cards {
+    height: clamp(84px, 28dvh, 100px);
+  }
+
+  .hand-cards-tip {
+    display: none;
+  }
+}

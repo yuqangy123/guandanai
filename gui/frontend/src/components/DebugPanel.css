@@ -1,0 +1,152 @@
+.debug-panel {
+  --debug-drawer-width: min(360px, 36vw);
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  width: var(--debug-drawer-width);
+  overflow: auto;
+  padding: 12px;
+  background: #101a1d;
+  color: #e9f2ef;
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: -18px 0 34px rgba(0, 0, 0, 0.32);
+}
+
+.debug-panel-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.debug-panel h2,
+.debug-panel h3 {
+  margin: 0;
+}
+
+.debug-panel h2 {
+  font-size: 18px;
+}
+
+.debug-panel h3 {
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.debug-panel-header span,
+.debug-empty {
+  font-size: 12px;
+  opacity: 0.72;
+}
+
+.debug-seed {
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.debug-header-actions {
+  display: grid;
+  justify-items: end;
+  gap: 6px;
+}
+
+.debug-close {
+  min-height: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 6px;
+  padding: 0 10px;
+  color: #e9f2ef;
+  background: rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+}
+
+.debug-close:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.debug-section {
+  padding: 10px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.debug-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+}
+
+.debug-hand-row {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.debug-seat-label {
+  font-size: 12px;
+  font-weight: 800;
+  color: #ffef9f;
+}
+
+.debug-hand-cards {
+  display: flex;
+  overflow: hidden;
+}
+
+.debug-hand-cards .card + .card {
+  margin-left: -24px;
+}
+
+.debug-actions {
+  display: grid;
+  gap: 4px;
+  max-height: 320px;
+  overflow: auto;
+  padding-right: 2px;
+}
+
+.debug-action-btn {
+  min-height: 30px;
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 6px;
+  align-items: center;
+  text-align: left;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  color: #e9f2ef;
+  background: rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+}
+
+.debug-action-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.debug-action-btn small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0.72;
+}
+
+.debug-panel pre {
+  margin: 0;
+  white-space: pre-wrap;
+  font-size: 11px;
+  max-height: 220px;
+  overflow: auto;
+}
+
+@media (max-width: 1024px) and (orientation: landscape), (max-width: 900px) {
+  .debug-panel {
+    display: none;
+  }
+}

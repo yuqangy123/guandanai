@@ -60,7 +60,7 @@ def parse_args(argv=None):
 
     # 日志与监控
     parser.add_argument('--monitor-interval', '--log-interval', dest='monitor_interval',
-                        type=float, default=600,
+                        type=float, default=60,
                         help='统一输出速率、PPO 统计并保存 TensorBoard 的间隔 (秒)')
     parser.add_argument('--eval-interval', type=int, default=1800,
                         help='进行实时评估的时间间隔 (秒)')
